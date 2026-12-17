@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AI Virtual Cricket Arena — Your Moves. Your Shots. Your Stadium. Webcam motion-controlled 3D virtual cricket built with Three.js and MediaPipe."
+    />
+    <title>AI VIRTUAL CRICKET ARENA — Your Moves. Your Shots. Your Stadium.</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Live 3D Cricket Stadium WebGL Canvas -->
+      <div id="scene-container" class="scene-container" aria-label="3D Virtual Cricket Stadium"></div>
+
+      <!-- Atmospheric Stadium Vignette & Floodlight Flare Layer -->
+      <div class="stadium-vignette" aria-hidden="true"></div>
+
+      <!-- Picture-in-Picture Webcam & Landmark Debug Layer (shown during active HUD tracking) -->
+      <div id="camera-panel" class="camera-panel is-hidden" aria-label="Motion Tracking Camera Preview">
+        <div class="camera-panel__header">
+          <span class="camera-panel__dot" id="camera-status-dot"></span>
+          <span class="camera-panel__label" id="camera-status-label">CAMERA STANDBY</span>
+          <span class="camera-panel__fps" id="camera-fps-badge">0 FPS</span>
+        </div>
+        <div class="camera-panel__viewport">
+          <video id="webcam-video" autoplay playsinline muted></video>
+          <canvas id="tracking-overlay"></canvas>
+        </div>
+      </div>
+
+      <!-- Primary Sports Interface Layer -->
+      <div id="ui-root" class="ui-root">
+        <div id="screen-stage" class="screen-stage"></div>
+        <div id="hud-root" class="hud-root is-hidden"></div>
+        <section id="feedback-root" class="feedback-root" aria-live="polite"></section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
